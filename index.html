@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora — Youth Alliance for the Future World</title>
+<meta name="description" content="Aurora is a youth alliance community for the future world. Young people from different countries create, learn and lead together.">
+<style>
+  :root {
+    --bg: #070b1d;
+    --bg-soft: #0d1330;
+    --card: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text: #eef2ff;
+    --muted: #aab3d6;
+    --green: #4ade80;
+    --teal: #2dd4bf;
+    --violet: #a78bfa;
+    --pink: #f472b6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans KR", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 11, 29, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; max-width: 1080px; margin: 0 auto; flex-wrap: wrap; }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.04em; }
+  .logo span {
+    background: linear-gradient(90deg, var(--green), var(--teal), var(--violet), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nav-links { display: flex; gap: 22px; font-size: 15px; color: var(--muted); flex-wrap: wrap; }
+  .nav-links a:hover { color: var(--text); }
+  .lang-switch { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--card-border); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 13px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-switch button.active {
+    background: linear-gradient(90deg, var(--teal), var(--violet));
+    color: #fff; font-weight: 700;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; text-align: center; padding: 110px 24px 90px; }
+  .aurora { position: absolute; inset: -20% -10% auto; height: 560px; pointer-events: none; filter: blur(70px); opacity: 0.55; }
+  .aurora i { position: absolute; border-radius: 50%; display: block; }
+  .aurora i:nth-child(1) { width: 480px; height: 280px; left: 8%; top: 0; background: #22c55e; animation: drift1 14s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { width: 420px; height: 260px; left: 38%; top: 60px; background: #14b8a6; animation: drift2 18s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { width: 460px; height: 280px; left: 62%; top: -10px; background: #8b5cf6; animation: drift1 16s ease-in-out infinite alternate-reverse; }
+  .aurora i:nth-child(4) { width: 320px; height: 220px; left: 78%; top: 90px; background: #ec4899; animation: drift2 15s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform: translate(0, 0) skewX(-8deg); } to { transform: translate(60px, 30px) skewX(8deg); } }
+  @keyframes drift2 { from { transform: translate(0, 0) skewX(6deg); } to { transform: translate(-50px, 24px) skewX(-6deg); } }
+  .hero-inner { position: relative; }
+  .badge {
+    display: inline-block; font-size: 14px; letter-spacing: 0.08em;
+    padding: 6px 16px; border-radius: 999px;
+    border: 1px solid var(--card-border); background: rgba(255,255,255,0.06); color: var(--muted);
+  }
+  .hero h1 {
+    font-size: clamp(64px, 14vw, 128px); font-weight: 900; letter-spacing: 0.02em; line-height: 1.05; margin: 22px 0 8px;
+    background: linear-gradient(92deg, #bbf7d0, #5eead4 30%, #c4b5fd 62%, #fbcfe8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .subtitle { font-size: clamp(20px, 3.4vw, 28px); font-weight: 700; }
+  .hero .lede { max-width: 680px; margin: 18px auto 0; color: var(--muted); font-size: 17px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 28px; border-radius: 999px;
+    font-weight: 700; font-size: 16px; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: linear-gradient(90deg, var(--teal), var(--violet)); color: #fff; }
+  .btn-ghost { border-color: var(--card-border); background: var(--card); color: var(--text); }
+
+  /* ---------- sections ---------- */
+  section { padding: 72px 0; }
+  section h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; margin-bottom: 12px; }
+  .sub { color: var(--muted); margin-bottom: 34px; font-size: 17px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 26px 24px;
+  }
+  .card h3 { font-size: 20px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15.5px; }
+  .tag {
+    display: inline-block; margin-top: 16px; font-size: 13px; color: var(--teal);
+    border: 1px solid rgba(45, 212, 191, 0.4); border-radius: 999px; padding: 3px 12px;
+  }
+  .num {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px; margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--violet)); color: #fff;
+  }
+
+  /* ---------- join ---------- */
+  .join-box {
+    background: linear-gradient(135deg, rgba(45,212,191,0.14), rgba(167,139,250,0.14));
+    border: 1px solid var(--card-border); border-radius: 22px; padding: 40px 32px; text-align: center;
+  }
+  .join-box p { color: var(--muted); max-width: 640px; margin: 10px auto 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px 0; text-align: left; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: rgba(7, 11, 29, 0.55); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px; }
+  .step h3 { font-size: 17px; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 14.5px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+  /* ---------- faq ---------- */
+  details {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 18px 22px; margin-bottom: 12px;
+  }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+  details p { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--card-border); padding: 36px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer .flogo { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span>✦ Aurora</span></a>
+    <nav class="nav-links">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#programs" data-i18n="nav_programs">Programs</a>
+      <a href="#join" data-i18n="nav_join">Join</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="zh">中文</button>
+      <button data-lang="ko">한국어</button>
+      <button data-lang="ja">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-inner wrap">
+      <span class="badge" data-i18n="hero_badge">Youth Alliance for the Future World</span>
+      <h1>Aurora</h1>
+      <p class="subtitle" data-i18n="hero_subtitle">Light up the future, together.</p>
+      <p class="lede" data-i18n="hero_text">Aurora brings young people from different countries together to create, learn and lead — through challenges, exchanges and real projects about AI, the future and the world we share.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#join" data-i18n="hero_cta1">Join the Alliance</a>
+        <a class="btn btn-ghost" href="#programs" data-i18n="hero_cta2">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 data-i18n="about_title">What is Aurora?</h2>
+      <p class="sub" data-i18n="about_text">Aurora is a youth alliance community for the future world. We believe young people should not just prepare for the future — they should help design it. Members aged 8–18 work together across borders on real projects in AI, technology, sustainability and culture, and learn to lead by doing.</p>
+      <div class="grid3">
+        <div class="card">
+          <h3 data-i18n="v1_title">Create</h3>
+          <p data-i18n="v1_text">Build real things — apps, robots, stories and solutions — not just homework.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="v2_title">Connect</h3>
+          <p data-i18n="v2_text">Meet peers from other countries and learn to work across languages and cultures.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="v3_title">Change</h3>
+          <p data-i18n="v3_text">Take small actions that make a real difference in your community and the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2 data-i18n="programs_title">Programs</h2>
+      <p class="sub" data-i18n="programs_sub">Three ways to start. Pick one — or try all three.</p>
+      <div class="grid3">
+        <div class="card">
+          <h3 data-i18n="p1_title">Aurora Future Challenge</h3>
+          <p data-i18n="p1_text">A 48-hour future hackathon. In two days, teams turn a real-world problem into a working prototype — with mentors beside them and a final pitch to judges.</p>
+          <span class="tag" data-i18n="p1_tag">48 hours · Teams · Final pitch</span>
+        </div>
+        <div class="card">
+          <h3 data-i18n="p2_title">Aurora Exchange</h3>
+          <p data-i18n="p2_text">A cross-border youth exchange. Young people from different countries build one project together — online and in person — and present it in two languages.</p>
+          <span class="tag" data-i18n="p2_tag">Cross-border · Two languages</span>
+        </div>
+        <div class="card">
+          <h3 data-i18n="p3_title">Aurora Lab</h3>
+          <p data-i18n="p3_text">Monthly future-skills workshops. AI, robotics, design and storytelling — hands-on sessions where you learn by making.</p>
+          <span class="tag" data-i18n="p3_tag">Monthly · Hands-on</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join-box">
+        <h2 data-i18n="join_title">Join Aurora</h2>
+        <p data-i18n="join_text">Aurora is open to young people aged 8–18 who are curious about the future and willing to build it. No coding experience is needed — just curiosity and the will to finish something real.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3 data-i18n="s1_title">Tell us about yourself</h3>
+            <p data-i18n="s1_text">Send us a short email with your name, age, city and what you would like to build.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3 data-i18n="s2_title">Meet the alliance</h3>
+            <p data-i18n="s2_text">We invite you to a short online meeting to say hello and find your team.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3 data-i18n="s3_title">Start your first project</h3>
+            <p data-i18n="s3_text">Join a challenge, a workshop or an exchange — and build something real.</p>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="mailto:joshuawalden1225@gmail.com?subject=Aurora%20Alliance%20%E2%80%94%20Expression%20of%20Interest" data-i18n="join_cta">Email us to join</a>
+        <p class="note" data-i18n="join_note">Online applications open soon. For now, email is the way in — we reply to every message.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 data-i18n="faq_title">Questions</h2>
+      <p class="sub"></p>
+      <details>
+        <summary data-i18n="q1">Who can join Aurora?</summary>
+        <p data-i18n="a1">Young people aged 8–18 from any country. You do not need to know how to code — many roles need ideas, research, design and storytelling instead.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Is there a fee?</summary>
+        <p data-i18n="a2">Joining the alliance is free. Some camps or trips may charge a fee to cover costs, and we aim to keep free places available for families who need them.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Do I need to know how to code?</summary>
+        <p data-i18n="a3">No. Coding is one skill among many. Teams also need product ideas, research, design, video, writing and presenting.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">What languages are activities in?</summary>
+        <p data-i18n="a4">Activities run mainly in English and Chinese, with Korean and Japanese support. Teams are mixed on purpose, so everyone can contribute in the language they are strongest in.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">What happens after I join?</summary>
+        <p data-i18n="a5">You join a team, choose a first project, and take part in challenges, workshops and exchanges. Members who contribute can take on real roles in running the alliance.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">✦ Aurora</div>
+    <p data-i18n="footer_tag">Designed by young people, for the future world.</p>
+    <p data-i18n="footer_langs">Available in English · 中文 · 한국어 · 日本語</p>
+    <p data-i18n="footer_copy">© 2026 Aurora Youth Alliance</p>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+  en: {
+    meta_title: "Aurora — Youth Alliance for the Future World",
+    nav_about: "About", nav_programs: "Programs", nav_join: "Join", nav_faq: "FAQ",
+    hero_badge: "Youth Alliance for the Future World",
+    hero_subtitle: "Light up the future, together.",
+    hero_text: "Aurora brings young people from different countries together to create, learn and lead — through challenges, exchanges and real projects about AI, the future and the world we share.",
+    hero_cta1: "Join the Alliance", hero_cta2: "Explore Programs",
+    about_title: "What is Aurora?",
+    about_text: "Aurora is a youth alliance community for the future world. We believe young people should not just prepare for the future — they should help design it. Members aged 8–18 work together across borders on real projects in AI, technology, sustainability and culture, and learn to lead by doing.",
+    v1_title: "Create", v1_text: "Build real things — apps, robots, stories and solutions — not just homework.",
+    v2_title: "Connect", v2_text: "Meet peers from other countries and learn to work across languages and cultures.",
+    v3_title: "Change", v3_text: "Take small actions that make a real difference in your community and the world.",
+    programs_title: "Programs", programs_sub: "Three ways to start. Pick one — or try all three.",
+    p1_title: "Aurora Future Challenge",
+    p1_text: "A 48-hour future hackathon. In two days, teams turn a real-world problem into a working prototype — with mentors beside them and a final pitch to judges.",
+    p1_tag: "48 hours · Teams · Final pitch",
+    p2_title: "Aurora Exchange",
+    p2_text: "A cross-border youth exchange. Young people from different countries build one project together — online and in person — and present it in two languages.",
+    p2_tag: "Cross-border · Two languages",
+    p3_title: "Aurora Lab",
+    p3_text: "Monthly future-skills workshops. AI, robotics, design and storytelling — hands-on sessions where you learn by making.",
+    p3_tag: "Monthly · Hands-on",
+    join_title: "Join Aurora",
+    join_text: "Aurora is open to young people aged 8–18 who are curious about the future and willing to build it. No coding experience is needed — just curiosity and the will to finish something real.",
+    s1_title: "Tell us about yourself", s1_text: "Send us a short email with your name, age, city and what you would like to build.",
+    s2_title: "Meet the alliance", s2_text: "We invite you to a short online meeting to say hello and find your team.",
+    s3_title: "Start your first project", s3_text: "Join a challenge, a workshop or an exchange — and build something real.",
+    join_cta: "Email us to join",
+    join_note: "Online applications open soon. For now, email is the way in — we reply to every message.",
+    faq_title: "Questions",
+    q1: "Who can join Aurora?",
+    a1: "Young people aged 8–18 from any country. You do not need to know how to code — many roles need ideas, research, design and storytelling instead.",
+    q2: "Is there a fee?",
+    a2: "Joining the alliance is free. Some camps or trips may charge a fee to cover costs, and we aim to keep free places available for families who need them.",
+    q3: "Do I need to know how to code?",
+    a3: "No. Coding is one skill among many. Teams also need product ideas, research, design, video, writing and presenting.",
+    q4: "What languages are activities in?",
+    a4: "Activities run mainly in English and Chinese, with Korean and Japanese support. Teams are mixed on purpose, so everyone can contribute in the language they are strongest in.",
+    q5: "What happens after I join?",
+    a5: "You join a team, choose a first project, and take part in challenges, workshops and exchanges. Members who contribute can take on real roles in running the alliance.",
+    footer_tag: "Designed by young people, for the future world.",
+    footer_langs: "Available in English · 中文 · 한국어 · 日本語",
+    footer_copy: "© 2026 Aurora Youth Alliance"
+  },
+  zh: {
+    meta_title: "Aurora — 面向未来世界的青少年联盟",
+    nav_about: "关于", nav_programs: "项目", nav_join: "加入", nav_faq: "问答",
+    hero_badge: "面向未来世界的青少年联盟",
+    hero_subtitle: "一起点亮未来。",
+    hero_text: "Aurora 把不同国家的青少年聚在一起，通过挑战、交流和真实项目一起创造、学习和引领——关于人工智能、未来，和我们共同的世界。",
+    hero_cta1: "加入联盟", hero_cta2: "看看项目",
+    about_title: "什么是 Aurora？",
+    about_text: "Aurora 是一个面向未来世界的青少年联盟社区。我们相信，青少年不应该只是为未来做准备——他们应该参与设计未来。8–18 岁的成员跨越国界，在人工智能、技术、可持续发展和文化等领域一起做真实项目，在动手中学着引领。",
+    v1_title: "创造", v1_text: "做出真实的东西——应用、机器人、故事和解决方案，而不只是作业。",
+    v2_title: "联结", v2_text: "结识其他国家的同龄人，学会跨越语言和文化一起工作。",
+    v3_title: "改变", v3_text: "从小行动开始，为你的社区和世界带来真实的改变。",
+    programs_title: "项目", programs_sub: "三种开始的方式。选一个——或者都试试。",
+    p1_title: "Aurora 未来挑战",
+    p1_text: "48 小时未来黑客松。两天时间里，团队把一个真实问题做成可以演示的原型——有导师全程陪伴，最后向评委路演。",
+    p1_tag: "48 小时 · 组队 · 路演",
+    p2_title: "Aurora 交流",
+    p2_text: "跨国青少年交流。不同国家的青少年一起完成一个项目——线上线下结合，用两种语言展示成果。",
+    p2_tag: "跨国 · 双语",
+    p3_title: "Aurora 实验室",
+    p3_text: "每月一次的未来技能工作坊。人工智能、机器人、设计和讲故事——在动手做的过程中学习。",
+    p3_tag: "每月 · 动手实践",
+    join_title: "加入 Aurora",
+    join_text: "Aurora 面向 8–18 岁、对未来好奇、愿意动手创造的青少年。不需要会编程——只需要好奇心，和把一件事做完的决心。",
+    s1_title: "告诉我们你是谁", s1_text: "发一封简短的邮件，告诉我们你的名字、年龄、城市，和你想做的事。",
+    s2_title: "认识联盟", s2_text: "我们会邀请你参加一次简短的线上见面，打个招呼、找到你的团队。",
+    s3_title: "开始第一个项目", s3_text: "参加一次挑战、工作坊或交流——做出一件真实的东西。",
+    join_cta: "发邮件加入",
+    join_note: "在线申请通道即将开启。现在请先发邮件联系我们——每一封邮件我们都会回复。",
+    faq_title: "常见问题",
+    q1: "谁可以加入 Aurora？",
+    a1: "任何国家 8–18 岁的青少年都可以。不需要会编程——很多角色需要的是想法、调研、设计和讲故事。",
+    q2: "要收费吗？",
+    a2: "加入联盟是免费的。个别营地或出行可能会收取费用以覆盖成本，我们会尽量为有需要的家庭保留免费名额。",
+    q3: "不会编程可以参加吗？",
+    a3: "可以。编程只是众多技能中的一种。团队同样需要产品想法、调研、设计、视频、写作和路演。",
+    q4: "活动用什么语言？",
+    a4: "活动主要使用英文和中文，并提供韩语和日语支持。团队会有意混编，让每个人都能用自己最擅长的语言参与。",
+    q5: "加入之后会发生什么？",
+    a5: "你会加入一个团队，选择第一个项目，参加挑战、工作坊和交流。积极参与的成员还可以承担联盟运营中的真实角色。",
+    footer_tag: "由青少年设计，面向未来世界。",
+    footer_langs: "Available in English · 中文 · 한국어 · 日本語",
+    footer_copy: "© 2026 Aurora 青少年未来联盟"
+  },
+  ko: {
+    meta_title: "Aurora — 미래 세상을 위한 청소년 연합",
+    nav_about: "소개", nav_programs: "프로그램", nav_join: "가입", nav_faq: "질문",
+    hero_badge: "미래 세상을 위한 청소년 연합",
+    hero_subtitle: "함께 미래를 밝혀요.",
+    hero_text: "Aurora는 여러 나라의 청소년들을 모아 도전, 교류, 실제 프로젝트를 통해 함께 만들고 배우고 이끄는 커뮤니티입니다. 인공지능, 미래, 그리고 우리가 함께 사는 세상에 대해서요.",
+    hero_cta1: "연합에 가입하기", hero_cta2: "프로그램 보기",
+    about_title: "Aurora란?",
+    about_text: "Aurora는 미래 세상을 위한 청소년 연합 커뮤니티입니다. 청소년은 미래를 준비만 하는 것이 아니라 미래를 직접 설계해야 한다고 믿습니다. 8–18세 회원들은 국경을 넘어 인공지능, 기술, 지속 가능성, 문화 분야의 실제 프로젝트를 함께 하며 직접 해보면서 이끄는 법을 배웁니다.",
+    v1_title: "창조", v1_text: "숙제가 아닌 진짜를 만듭니다 — 앱, 로봇, 이야기, 해결책.",
+    v2_title: "연결", v2_text: "다른 나라의 친구들을 만나 언어와 문화를 넘어 함께 일하는 법을 배웁니다.",
+    v3_title: "변화", v3_text: "작은 행동부터 시작해 우리 동네와 세상에 진짜 변화를 만듭니다.",
+    programs_title: "프로그램", programs_sub: "시작하는 세 가지 방법. 하나를 골라도, 모두 해 봐도 좋습니다.",
+    p1_title: "Aurora 미래 챌린지",
+    p1_text: "48시간 미래 해커톤. 이틀 동안 팀이 실제 문제를 해결하는 시제품을 만듭니다. 멘토가 함께하고 마지막에는 심사위원 앞에서 발표합니다.",
+    p1_tag: "48시간 · 팀 · 발표",
+    p2_title: "Aurora 교류",
+    p2_text: "나라를 넘나드는 청소년 교류. 여러 나라의 청소년들이 하나의 프로젝트를 함께 만듭니다. 온라인과 오프라인을 함께, 두 가지 언어로 발표합니다.",
+    p2_tag: "국제 교류 · 이중 언어",
+    p3_title: "Aurora 랩",
+    p3_text: "매달 열리는 미래 기술 워크숍. 인공지능, 로봇, 디자인, 스토리텔링 — 직접 만들면서 배웁니다.",
+    p3_tag: "매달 · 직접 실습",
+    join_title: "Aurora 가입하기",
+    join_text: "Aurora는 미래가 궁금하고 직접 만들고 싶은 8–18세 청소년에게 열려 있습니다. 코딩 경험은 필요 없습니다. 호기심과 끝까지 해내는 마음이면 됩니다.",
+    s1_title: "자신을 소개해 주세요", s1_text: "이름, 나이, 도시, 만들고 싶은 것을 담은 짧은 이메일을 보내 주세요.",
+    s2_title: "연합을 만나요", s2_text: "짧은 온라인 만남에 초대해 인사하고 팀을 찾아 드립니다.",
+    s3_title: "첫 프로젝트를 시작해요", s3_text: "챌린지, 워크숍, 교류에 참여해 진짜를 만들어 보세요.",
+    join_cta: "이메일로 가입하기",
+    join_note: "온라인 신청은 곧 시작됩니다. 지금은 이메일로 연락해 주세요. 모든 메일에 답장합니다.",
+    faq_title: "자주 묻는 질문",
+    q1: "누가 Aurora에 가입할 수 있나요?",
+    a1: "어느 나라에서든 8–18세 청소년이면 됩니다. 코딩을 몰라도 됩니다. 아이디어, 조사, 디자인, 스토리텔링이 필요한 역할도 많습니다.",
+    q2: "비용이 있나요?",
+    a2: "연합 가입은 무료입니다. 일부 캠프나 교류는 비용을 충당하기 위해 참가비가 있을 수 있으며, 필요한 가정에는 무료 자리를 마련하려 합니다.",
+    q3: "코딩을 몰라도 되나요?",
+    a3: "네. 코딩은 많은 기술 중 하나일 뿐입니다. 팀에는 제품 아이디어, 조사, 디자인, 영상, 글쓰기, 발표도 필요합니다.",
+    q4: "활동은 어떤 언어로 하나요?",
+    a4: "활동은 주로 영어와 중국어로 하며 한국어와 일본어도 지원합니다. 팀은 일부러 여러 나라 친구들로 섞어, 각자 가장 잘하는 언어로 참여할 수 있습니다.",
+    q5: "가입하면 어떻게 되나요?",
+    a5: "팀에 들어가 첫 프로젝트를 고르고 챌린지, 워크숍, 교류에 참여합니다. 적극적으로 참여한 회원은 연합 운영에서 실제 역할을 맡을 수도 있습니다.",
+    footer_tag: "청소년이 디자인하고, 미래 세상을 향해.",
+    footer_langs: "Available in English · 中文 · 한국어 · 日本語",
+    footer_copy: "© 2026 Aurora 청소년 미래 연합"
+  },
+  ja: {
+    meta_title: "Aurora — 未来の世界のための青少年アライアンス",
+    nav_about: "紹介", nav_programs: "プログラム", nav_join: "参加", nav_faq: "質問",
+    hero_badge: "未来の世界のための青少年アライアンス",
+    hero_subtitle: "一緒に未来を照らそう。",
+    hero_text: "Auroraは、さまざまな国の青少年を集め、チャレンジ、交流、リアルなプロジェクトを通して共に創り、学び、導くコミュニティです。AI、未来、そして私たちが共有する世界について。",
+    hero_cta1: "アライアンスに参加する", hero_cta2: "プログラムを見る",
+    about_title: "Auroraとは？",
+    about_text: "Auroraは、未来の世界のための青少年アライアンス・コミュニティです。青少年は未来に備えるだけでなく、未来を自らデザインすべきだと信じています。8〜18歳のメンバーは国境を越え、AI、テクノロジー、サステナビリティ、文化のリアルなプロジェクトに取り組み、実践の中でリードすることを学びます。",
+    v1_title: "創造", v1_text: "宿題ではなく、本物をつくります。アプリ、ロボット、ストーリー、ソリューション。",
+    v2_title: "つながり", v2_text: "他国の仲間と出会い、言語や文化を越えて共に働くことを学びます。",
+    v3_title: "変化", v3_text: "小さな行動から、自分の地域と世界に本物の変化をもたらします。",
+    programs_title: "プログラム", programs_sub: "始め方は3つ。1つ選んでも、全部試しても。",
+    p1_title: "Aurora フューチャー・チャレンジ",
+    p1_text: "48時間の未来ハッカソン。2日間で、チームはリアルな課題を動くプロトタイプにします。メンターが伴走し、最後に審査員の前で発表します。",
+    p1_tag: "48時間 · チーム · 発表",
+    p2_title: "Aurora 交流",
+    p2_text: "国境を越えた青少年交流。さまざまな国の青少年が1つのプロジェクトを共につくります。オンラインと対面を組み合わせ、2つの言語で発表します。",
+    p2_tag: "国際交流 · バイリンガル",
+    p3_title: "Aurora ラボ",
+    p3_text: "毎月の未来スキル・ワークショップ。AI、ロボット、デザイン、ストーリーテリング。手を動かしながら学びます。",
+    p3_tag: "毎月 · ハンズオン",
+    join_title: "Auroraに参加する",
+    join_text: "Auroraは、未来に好奇心を持ち、自ら創りたい8〜18歳の青少年に開かれています。コーディング経験は不要です。必要なのは好奇心と、やり遂げる気持ちです。",
+    s1_title: "自己紹介をお送りください", s1_text: "名前、年齢、都市、つくりたいことを書いた短いメールをお送りください。",
+    s2_title: "アライアンスと出会う", s2_text: "短いオンラインの顔合わせにご招待し、ご挨拶とチーム探しをします。",
+    s3_title: "最初のプロジェクトを始める", s3_text: "チャレンジ、ワークショップ、交流に参加して、本物をつくってみましょう。",
+    join_cta: "メールで参加する",
+    join_note: "オンライン申込はまもなく開始します。今はメールでご連絡ください。すべてのメールに返信します。",
+    faq_title: "よくある質問",
+    q1: "誰がAuroraに参加できますか？",
+    a1: "どの国の8〜18歳の青少年でも参加できます。コーディングができなくても大丈夫です。アイデア、調査、デザイン、ストーリーテリングが必要な役割もたくさんあります。",
+    q2: "費用はかかりますか？",
+    a2: "アライアンスへの参加は無料です。一部のキャンプや交流では費用をまかなうために参加費がかかる場合があります。必要なご家庭には無料枠を用意できるよう努めます。",
+    q3: "コーディングができなくても大丈夫ですか？",
+    a3: "はい、大丈夫です。コーディングは多くのスキルの1つにすぎません。チームにはプロダクトのアイデア、調査、デザイン、動画、文章、発表も必要です。",
+    q4: "活動は何語で行われますか？",
+    a4: "活動は主に英語と中国語で行い、韓国語と日本語もサポートします。チームはあえて多国籍で編成し、それぞれが最も得意な言語で参加できるようにします。",
+    q5: "参加した後はどうなりますか？",
+    a5: "チームに入り、最初のプロジェクトを選んで、チャレンジ、ワークショップ、交流に参加します。積極的に参加したメンバーは、アライアンスの運営で実際の役割を担うこともできます。",
+    footer_tag: "青少年がデザインし、未来の世界へ。",
+    footer_langs: "Available in English · 中文 · 한국어 · 日本語",
+    footer_copy: "© 2026 Aurora 青少年未来アライアンス"
+  }
+};
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = "en";
+  var dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.title = dict.meta_title || document.title;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+  });
+  try { localStorage.setItem("aurora-lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+  btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang")); });
+});
+
+(function initLang() {
+  var params = new URLSearchParams(window.location.search);
+  var saved = null;
+  try { saved = localStorage.getItem("aurora-lang"); } catch (e) {}
+  var nav = (navigator.language || "en").toLowerCase();
+  var guess = nav.indexOf("zh") === 0 ? "zh" : nav.indexOf("ko") === 0 ? "ko" : nav.indexOf("ja") === 0 ? "ja" : "en";
+  setLang(params.get("lang") || saved || guess);
+})();
+</script>
+</body>
+</html>
